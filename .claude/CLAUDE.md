@@ -1,7 +1,7 @@
 - 本机 Java:毕设 design 项目定 JDK 17(D:/jdk-17.0.11,2026-11-04 用户定案,pom=17/运行/上线产物三者同口径);其余项目仍 JDK 22(C:/Users/legion/.jdks/openjdk-22.0.2);25 EA、24、26 等过新 JDK 会让 Lombok 编译挂(TypeTag UNKNOWN);Maven `-s settings.xml`(aliyun 镜像),需联网。
 - 密钥:不提交(gitignore),走本地配置文件/环境变量。
 - 本机 npm/pip 下载缓存已全局重定向到 E:\dev-cache\(npm config 与 PIP_CACHE_DIR 环境变量生效),装依赖不写 C 盘,无需再手动加 --cache-dir。
-- **Python 包管理统一用 uv(2026-12-13 装,替代 pip/venv)**:uv.exe 在 `E:/Anaconda/Scripts/`(pip 方式安装,升级用 `pip install -U uv`,别用 `uv self update`);新项目 `uv init` + `uv add 依赖` + `uv run`;用户级环境变量已 setx:UV_CACHE_DIR / UV_PYTHON_INSTALL_DIR 指 `E:\dev-cache\uv`、UV_DEFAULT_INDEX 指 aliyun 镜像(**pypi.org 直连不通,必须走镜像**)、UV_PYTHON_DOWNLOADS=never(解释器用现有 Anaconda:`uv venv --python E:/Anaconda/python.exe`);setx 之前已开着的旧终端/旧 AI 会话读不到这些变量,跑 uv 前先手动 export;现有 conda 环境与 pip 缓存照旧不迁移。
+- **Python 包管理用 uv(替代 pip)**:`E:/Anaconda/Scripts/uv.exe`;UV_CACHE_DIR→`E:\dev-cache\uv`、UV_DEFAULT_INDEX=aliyun(pypi.org 直连不通)等已 setx,旧终端先 export 再跑;解释器固定 `E:/Anaconda/python.exe`,不让 uv 下 Python。
 - 服务器操作:nginx 先 `-t` 再 `reload`;长命令(sed/curl)写一行,改完 `grep` 验证;每条命令逐段解释。
 - 浏览器自动化测试(playwright-cli):有头/无头按目标现象自行分析决定——依赖真实窗口外壳就开有头,否则无头;开有头必须显式带 `--headed` 参数:`playwright-cli open --browser=msedge --headed <url>`。
 - commit:不加 Co-Authored-By;message 或将提交的文件里出现真实姓名等个人隐私时,提交前先提醒一声。
