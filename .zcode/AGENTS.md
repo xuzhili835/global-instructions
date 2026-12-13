@@ -4,6 +4,7 @@
 - 本机 Java:毕设 design 项目定 JDK 17(D:/jdk-17.0.11,2026-11-04 用户定案,pom=17/运行/上线产物三者同口径);其余项目仍 JDK 22(C:/Users/legion/.jdks/openjdk-22.0.2);25 EA、24、26 等过新 JDK 会让 Lombok 编译挂(TypeTag UNKNOWN);Maven `-s settings.xml`(aliyun 镜像),需联网。
 - 密钥:不提交(gitignore),走本地配置文件/环境变量。
 - 本机 npm/pip 下载缓存已全局重定向到 `E:\dev-cache\`(npm config 与 PIP_CACHE_DIR 环境变量生效),装依赖不写 C 盘,无需再手动加 `--cache-dir`。
+- **Python 包管理统一用 uv(2026-12-13 装,替代 pip/venv)**:uv.exe 在 `E:/Anaconda/Scripts/`(pip 方式安装,升级用 `pip install -U uv`,别用 `uv self update`);新项目 `uv init` + `uv add 依赖` + `uv run`;用户级环境变量已 setx:UV_CACHE_DIR / UV_PYTHON_INSTALL_DIR 指 `E:\dev-cache\uv`、UV_DEFAULT_INDEX 指 aliyun 镜像(**pypi.org 直连不通,必须走镜像**)、UV_PYTHON_DOWNLOADS=never(解释器用现有 Anaconda:`uv venv --python E:/Anaconda/python.exe`);setx 之前已开着的旧终端/旧 AI 会话读不到这些变量,跑 uv 前先手动 export;现有 conda 环境与 pip 缓存照旧不迁移。
 
 ## Windows 中文编码(防乱码)
 - bat/cmd 按 GBK 解码:含中文的 .bat 必须 GBK+CRLF 写、头部加 `chcp 936 >nul`(.ps1 用 UTF-8-BOM,其余文件一律 UTF-8,读 csv 优先 utf-8-sig);生成后回读验证,内联脚本中 Windows 路径的反斜杠用 chr(92) 拼。
