@@ -34,6 +34,3 @@
 - 当修改 SKILL.md 或类似于 CLAUDE.md 的全局指令文件时,若当前 AI 工具不是 Claude Code,则同步将修改内容写入用户目录 `~/.claude/` 下的同名对应文件中(当前机器实际维护 `~/.claude`、`~/.zcode`、`~/.agents`、`~/.codex` 四处 skills 镜像:Claude Code 读 .claude,ZCode 读 .zcode 且同时扫描 .agents,Codex 读 .codex),以保持配置一致。同步覆盖所有镜像方向、只增改、一般不删;其余工具自己改写过的镜像不回灌。
 - 全局指令或 skill 改动落定后,先提醒用户,再跑 `D:\Desktop\新建文件夹\Github\` 下对应仓库的 sync.sh 备份(skill→skills-backup,指令→global-instructions)。
 
-- 研究院/青软实训相关文档(周报、技术方案、素材登记表、案例六件套)走 project-doc skill:材料主源与成品都在 `D:\Desktop\实训文档\`,工作日志按周在根目录,写文档前先读当周日志。
-- 讲解/学习类文档(个人向、教材风图文)同走 project-doc skill,成品归 `D:\Desktop\实训文档\个人\`,周报可取材(2026-10-10 定)。
-- 仅限研究院/青软/冲压实习相关;其他项目、个人事务的周报与文档不走这条线。
