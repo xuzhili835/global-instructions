@@ -15,4 +15,4 @@
 - 全局指令或 skill 改动落定后,先提醒用户,再跑 `D:\Desktop\新建文件夹\Github\` 下对应仓库的 sync.sh 备份(skill→skills-backup,指令→global-instructions)。
 
 - bat/cmd 按 GBK 解码:含中文的 .bat 必须 GBK+CRLF 写、头部加 `chcp 936 >nul`(.ps1 用 UTF-8-BOM,其余文件一律 UTF-8,读 csv 优先 utf-8-sig);生成后回读验证,内联脚本中 Windows 路径的反斜杠用 chr(92) 拼。
-- 临时文件卫生:缓存、临时/探针脚本、调试输出、截图等不要散落在项目根目录;优先复用项目已有临时目录(如 _tmp/tmp/.tmp/recordings),没有就在项目根目录建 _tmp/ 并按类别分子目录(probe/logs/shots/cache/scratch),同时把 _tmp/ 写进 .gitignore;常驻测试/工具放项目既有 tests/tools 等目录;一次性文件用完即清,不提交也不留在根目录。
+- 临时文件卫生:缓存、测试/探针脚本、调试输出、截图统一放项目子目录 _tmp/(按类别分 probe/logs/shots/cache)并写入 .gitignore,用完即清;不要散落在根目录。
