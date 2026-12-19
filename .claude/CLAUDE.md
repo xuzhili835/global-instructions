@@ -1,4 +1,4 @@
-- 本机 Java:毕设 design 项目定 JDK 17(D:/jdk-17.0.11,2026-11-04 用户定案,pom=17/运行/上线产物三者同口径);其余项目仍 JDK 22(C:/Users/legion/.jdks/openjdk-22.0.2);25 EA、24、26 等过新 JDK 会让 Lombok 编译挂(TypeTag UNKNOWN);Maven `-s settings.xml`(aliyun 镜像),需联网。
+- 本机 Java:**默认一律优先 JDK 17**(D:/jdk-17.0.11;2026-12-19 用户定案:全局默认 JDK17,毕设 design 项目同口径,pom=17/运行/上线产物三者同口径;原 JDK22(C:/Users/legion/.jdks/openjdk-22.0.2)已删除,勿再引用);25 EA、24、26 等过新 JDK 会让 Lombok 编译挂(TypeTag UNKNOWN);Maven `-s settings.xml`(aliyun 镜像),需联网。
 - 密钥:不提交(gitignore),走本地配置文件/环境变量。
 - 本机 npm/pip 下载缓存已全局重定向到 E:\dev-cache\(npm config 与 PIP_CACHE_DIR 环境变量生效),装依赖不写 C 盘,无需再手动加 --cache-dir。
 - **Python 包管理用 uv(替代 pip)**:`E:/Anaconda/Scripts/uv.exe`;UV_CACHE_DIR→`E:\dev-cache\uv`、UV_DEFAULT_INDEX=aliyun(pypi.org 直连不通)等已 setx,旧终端先 export 再跑;解释器固定 `E:/Anaconda/python.exe`,不让 uv 下 Python。
